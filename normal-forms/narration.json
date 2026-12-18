@@ -1,0 +1,12 @@
+[
+ "Normal forms are rules for organizing a database table, like this hardware shop’s orders, so facts don’t repeat.",
+ "The hammer’s list price is typed in twice, so raising it in one row leaves the other at twelve dollars.",
+ "First normal form, or one N F, needs one value per cell, so the hammer and paint get separate rows.",
+ "One N F also needs a key, the column or columns that tell rows apart. Here it takes both order and item.",
+ "Quantity depends on the whole key, because you need both the order and the item to look it up.",
+ "Second normal form, or two N F, says no other column may depend on only part of the key.",
+ "The order alone gives the customer, and the item alone gives list price, so each gets its own table.",
+ "Third normal form, three N F, says other columns depend only on the key. Home city depends on customer, so it moves.",
+ "Each form keeps the earlier rules. Here, second and third normal form split the table until no fact repeats.",
+ "Both hammer rows now link to one list price, so one change fixes both. What Ben paid is a separate fact."
+]

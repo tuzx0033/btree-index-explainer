@@ -1,0 +1,55 @@
+{
+ "voice": "am_fenrir",
+ "lines": [
+  {
+   "i": 0,
+   "sec": 7.625,
+   "text": "Normal forms are rules for organizing a database table, like this hardware shop\u2019s orders, so facts don\u2019t repeat."
+  },
+  {
+   "i": 1,
+   "sec": 6.75,
+   "text": "The hammer\u2019s list price is typed in twice, so raising it in one row leaves the other at twelve dollars."
+  },
+  {
+   "i": 2,
+   "sec": 7.0,
+   "text": "First normal form, or one N F, needs one value per cell, so the hammer and paint get separate rows."
+  },
+  {
+   "i": 3,
+   "sec": 7.35,
+   "text": "One N F also needs a key, the column or columns that tell rows apart. Here it takes both order and item."
+  },
+  {
+   "i": 4,
+   "sec": 5.925,
+   "text": "Quantity depends on the whole key, because you need both the order and the item to look it up."
+  },
+  {
+   "i": 5,
+   "sec": 6.375,
+   "text": "Second normal form, or two N F, says no other column may depend on only part of the key."
+  },
+  {
+   "i": 6,
+   "sec": 6.55,
+   "text": "The order alone gives the customer, and the item alone gives list price, so each gets its own table."
+  },
+  {
+   "i": 7,
+   "sec": 8.6,
+   "text": "Third normal form, three N F, says other columns depend only on the key. Home city depends on customer, so it moves."
+  },
+  {
+   "i": 8,
+   "sec": 7.55,
+   "text": "Each form keeps the earlier rules. Here, second and third normal form split the table until no fact repeats."
+  },
+  {
+   "i": 9,
+   "sec": 7.5,
+   "text": "Both hammer rows now link to one list price, so one change fixes both. What Ben paid is a separate fact."
+  }
+ ]
+}

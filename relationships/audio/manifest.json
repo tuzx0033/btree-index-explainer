@@ -1,0 +1,50 @@
+{
+ "voice": "am_fenrir",
+ "lines": [
+  {
+   "i": 0,
+   "sec": 6.85,
+   "text": "To get orders right, a pizza shop\u2019s database keeps lists, called tables, and tracks which things go together."
+  },
+  {
+   "i": 1,
+   "sec": 7.0,
+   "text": "One scooter can carry many boxes, but each box rides on just one scooter. That link is one-to-many."
+  },
+  {
+   "i": 2,
+   "sec": 6.025,
+   "text": "In the Boxes table, each box gets its own row. Each scooter gets its own ID number."
+  },
+  {
+   "i": 3,
+   "sec": 6.825,
+   "text": "Each box\u2019s row stores its scooter\u2019s ID. A column that points to another table is a foreign key."
+  },
+  {
+   "i": 4,
+   "sec": 6.425,
+   "text": "A pizza can have many toppings, and a topping can go on many pizzas. That link is many-to-many."
+  },
+  {
+   "i": 5,
+   "sec": 6.35,
+   "text": "A foreign key column holds only one topping per pizza, and cramming in more makes searching hard."
+  },
+  {
+   "i": 6,
+   "sec": 6.025,
+   "text": "The fix is a junction table, a separate list with one row for each pizza-and-topping pair."
+  },
+  {
+   "i": 7,
+   "sec": 7.625,
+   "text": "Each row holds two foreign keys. One pizza has many rows, and so does one topping. That\u2019s two one-to-many links."
+  },
+  {
+   "i": 8,
+   "sec": 7.475,
+   "text": "One-to-many needs only a foreign key on the many side, like the boxes. Many-to-many needs a junction table."
+  }
+ ]
+}
