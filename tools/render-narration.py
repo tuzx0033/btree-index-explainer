@@ -6,31 +6,30 @@ with nothing to install. Re-run only if the narration text changes.
     uv venv --python 3.12
     uv pip install kokoro soundfile
     brew install espeak-ng
-    .venv/bin/python tools/render-narration.py
+    .venv/bin/python tools/render-narration.py <folder> [voice]
     # then: ffmpeg -i audio/N.wav -c:a libmp3lame -b:a 64k -ar 24000 -ac 1 audio/N.mp3
+
+Reads <folder>/narration.json, written by tools/prepare-export.js, which
+already substitutes the spoken form (`say`) for the caption (`text`) where the
+two differ, so "1NF" is read as "one N F".
 """
 import json
 import pathlib
+import sys
+
 import numpy as np
 import soundfile as sf
 from kokoro import KPipeline
 
-VOICE = 'am_fenrir'
+if len(sys.argv) < 2:
+    sys.exit('usage: render-narration.py <folder> [voice]')
+FOLDER = pathlib.Path(sys.argv[1]).resolve()
+VOICE = sys.argv[2] if len(sys.argv) > 2 else 'am_fenrir'
 RATE = 24000
-OUT = pathlib.Path(__file__).resolve().parent.parent / 'audio'
-OUT.mkdir(exist_ok=True)
 
-LINES = [
-    "A B-tree index helps a database find one row fast, like customer 57 in this shop\u2019s table of customers.",
-    "Picture each row as a house. They\u2019re in no order, so finding 57 can mean checking every house.",
-    "An index is a sorted copy of the customer numbers, called keys, kept in small groups called leaves.",
-    "A B-tree index adds guide signs that branch like a tree. Every leaf is the same distance down.",
-    "Since 57 is between 30 and 60, take the middle branch. It\u2019s past 50, so go right.",
-    "In the leaf, 57 points to where that customer\u2019s row is kept, so one more step fetches it.",
-    "Leaves link in order, so finding keys 57 to 64 takes one ride down and a short slide.",
-    "Adding keys is extra work. When 58 joins a full leaf, the leaf splits and its sign gains a key.",
-    "Real signs and leaves are big. At 100 keys each, one more stop covers about 100 times the rows.",
-]
+LINES = json.loads((FOLDER / 'narration.json').read_text())
+OUT = FOLDER / 'audio'
+OUT.mkdir(exist_ok=True)
 
 pipe = KPipeline(lang_code='a')
 manifest = []

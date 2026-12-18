@@ -1,7 +1,7 @@
-# Database explainers
+# Database & computer explainers
 
-Short animated walkthroughs of how databases work, exported from Claude and
-rebuilt to run as a plain static site.
+Short animated walkthroughs of how databases and computers work, exported from
+Claude and rebuilt to run as a plain static site.
 
 **[Open the explainers](https://tuzx0033.github.io/btree-index-explainer/)**
 
@@ -12,6 +12,7 @@ rebuilt to run as a plain static site.
 | [▶ Play](https://tuzx0033.github.io/btree-index-explainer/btree-index/) | How a B-tree index works | scanning every row, keys and leaves, a 3-stop lookup, range scans, leaf splits, why a wide tree reaches ~100M rows in 4 stops · [transcript](btree-index/TRANSCRIPT.md) |
 | [▶ Play](https://tuzx0033.github.io/btree-index-explainer/relationships/) | One-to-many vs. many-to-many | foreign keys, where they break down, junction tables as two one-to-many links · [transcript](relationships/TRANSCRIPT.md) |
 | [▶ Play](https://tuzx0033.github.io/btree-index-explainer/normal-forms/) | Database normal forms | 1NF, 2NF and 3NF applied to one orders table until no fact repeats · [transcript](normal-forms/TRANSCRIPT.md) |
+| [▶ Play](https://tuzx0033.github.io/btree-index-explainer/ram/) | What RAM does when you open an app | storage vs. RAM, copying just what's needed, unsaved edits, cache, swapping · [transcript](ram/TRANSCRIPT.md) |
 
 ![Demo](media/demo.gif)
 
@@ -43,6 +44,15 @@ rebuilt to run as a plain static site.
 15. 3NF moved home city out. What was wrong with it?
 16. Why did what Ben paid stay behind?
 
+**RAM**
+
+17. Why do running apps use RAM instead of reading straight from storage?
+18. Opening the app copies "only the parts it needs". Why not the whole ship?
+19. You've been editing for an hour and the app crashes. What decides what you lost?
+20. Why does an app often reopen faster the second time?
+21. Cache fills every empty spot. Why is that fine?
+22. What is swapping, and why does it slow things down?
+
 <details>
 <summary>Answers</summary>
 
@@ -65,6 +75,17 @@ rebuilt to run as a plain static site.
 15. It depended on customer, another non-key column, not on the key itself.
 16. List price is a fact about the item; what Ben paid is a fact about that one
     order line, and the two can differ.
+17. Storage is slower, and RAM is the fast memory apps run from. The trade-off
+    is that RAM empties when the power goes off.
+18. RAM is small, a dock with eight spots. Copying only what's needed leaves
+    room for other apps.
+19. Whether you saved. Until you save to storage, edits often sit only in RAM.
+20. Its files often stay in RAM as cache after closing, so there is less to
+    copy from storage.
+21. Cache is spare copies. It gets dropped the moment a new app needs the room,
+    so it costs nothing.
+22. When dropping cache isn't enough, idle data moves out to slower storage,
+    and getting it back means a slow trip.
 
 </details>
 </details>
@@ -96,7 +117,7 @@ upstream build fails loudly rather than silently doing nothing:
   drag updated about 6 times a second. Measured on the B-tree film: 6.5 fps
   before, 78 fps after; the spring-back after release went 17 to 34 fps.
 
-Only the B-tree film supports drag-to-rotate; the other two are fixed-camera.
+Only the B-tree film supports drag-to-rotate; the others are fixed-camera.
 
 ### Re-rendering the narration
 
