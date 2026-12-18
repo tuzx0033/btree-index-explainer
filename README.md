@@ -12,25 +12,26 @@ Scanning every row, keys and leaves, guide signs, a 3-stop lookup for key 57, ra
 
 ## Narration
 
-The animation was authored inside the Claude app, which supplied the narration
-voice through a host bridge. That voice is a Claude service, not a file, so it
-could not travel with the export and this copy was silent.
+The film was authored inside the Claude app, where the narration voice came from
+the host rather than from a file, so the exported copy had the whole voice-over
+code path and no voice.
 
-`lib/tts-shim.js` restores narration using the browser's own speech engine, so
-the speaker button works on the web too. Press it, or hit `m`.
+The narration is now pre-rendered with a neural TTS (Kokoro-82M, voice
+`am_fenrir`) and committed as `audio/*.mp3`, so everyone hears the same thing
+with nothing to install. Press the speaker button, or hit `m`.
 
-The voice will not match the Claude original. The shim ranks the voices your
-system already has and picks the most natural one. On macOS the stock voices are
-low-quality "Compact" versions; for a much better narrator install a
-"Premium" or "Enhanced" English voice under System Settings -> Accessibility
--> Spoken Content -> System Voice -> Manage Voices, then reload the page.
+It is not the original Claude voice, which is a hosted service and cannot be
+exported. To re-render after changing the narration text, see
+`tools/render-narration.py`.
 
 ## Contents
 
 | Path | What |
 |---|---|
 | `index.html` + `lib/` | the animation (plain HTML/JS, no build step) |
-| `lib/tts-shim.js` | narration via the browser speech engine |
+| `audio/` | pre-rendered narration clips + manifest |
+| `lib/tts-shim.js` | plays the narration clips |
+| `tools/render-narration.py` | regenerates the clips |
 | `TRANSCRIPT.md` | the narration text |
 | `media/demo.gif` / `media/demo.mp4` | recorded playthrough |
 

@@ -1,0 +1,50 @@
+{
+ "voice": "am_fenrir",
+ "lines": [
+  {
+   "i": 0,
+   "sec": 7.9,
+   "text": "A B-tree index helps a database find one row fast, like customer 57 in this shop\u2019s table of customers."
+  },
+  {
+   "i": 1,
+   "sec": 6.75,
+   "text": "Picture each row as a house. They\u2019re in no order, so finding 57 can mean checking every house."
+  },
+  {
+   "i": 2,
+   "sec": 6.825,
+   "text": "An index is a sorted copy of the customer numbers, called keys, kept in small groups called leaves."
+  },
+  {
+   "i": 3,
+   "sec": 6.675,
+   "text": "A B-tree index adds guide signs that branch like a tree. Every leaf is the same distance down."
+  },
+  {
+   "i": 4,
+   "sec": 6.6,
+   "text": "Since 57 is between 30 and 60, take the middle branch. It\u2019s past 50, so go right."
+  },
+  {
+   "i": 5,
+   "sec": 6.25,
+   "text": "In the leaf, 57 points to where that customer\u2019s row is kept, so one more step fetches it."
+  },
+  {
+   "i": 6,
+   "sec": 7.2,
+   "text": "Leaves link in order, so finding keys 57 to 64 takes one ride down and a short slide."
+  },
+  {
+   "i": 7,
+   "sec": 6.825,
+   "text": "Adding keys is extra work. When 58 joins a full leaf, the leaf splits and its sign gains a key."
+  },
+  {
+   "i": 8,
+   "sec": 8.125,
+   "text": "Real signs and leaves are big. At 100 keys each, one more stop covers about 100 times the rows."
+  }
+ ]
+}
